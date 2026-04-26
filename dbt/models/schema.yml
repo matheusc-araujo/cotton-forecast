@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: stg_secex_exportacoes
+    description: Monthly Brazilian cotton export data staged from SECEX raw files.
+    columns:
+      - name: year
+        description: Calendar year of the export record.
+      - name: month_year
+        description: Original month label from source file (text format).
+      - name: month_year_number
+        description: Year-month key in YYYY-MM format derived from source month text.
+      - name: value_usd_fob
+        description: Export value in USD FOB for the month.
+      - name: liquid_weight_kg
+        description: Net exported weight in kilograms for the month.
+
+  - name: stg_imea_safra
+    description: IMEA staged dataset with indicator values by location, date, and crop season.
+    columns:
+      - name: indicador
+        description: Indicator name provided by IMEA.
+      - name: macrorregiao
+        description: Macroregion associated with the record.
+      - name: cidade
+        description: City associated with the record.
+      - name: data
+        description: Reference date for the observation.
+      - name: valor
+        description: Numeric value for the indicator with high decimal precision.
+      - name: unidade
+        description: Unit of measure for the indicator value.
+      - name: safra
+        description: Crop season identifier (safra).
+      - name: status
+        description: Status classification from the source dataset.
+      - name: estado_destino
+        description: Destination state, when applicable.
+      - name: cidade_destino
+        description: Destination city, when applicable.
+
+  - name: algodao_features
+    description: Monthly feature table aggregating cotton export metrics for analytics and modeling.
+    columns:
+      - name: date
+        description: First day of each reference month used as time key.
+      - name: total_value_usd_fob
+        description: Total monthly export value in USD FOB.
+      - name: total_liquid_weight_kg
+        description: Total monthly net exported weight in kilograms.
