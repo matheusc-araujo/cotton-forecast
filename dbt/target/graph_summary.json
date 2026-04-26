@@ -1,0 +1,1 @@
+{"_invocation_id": "22e8303b-f90a-4817-a03e-45b0041a20d4", "linked": {"0": {"name": "model.cotton_forecast.algodao_features", "type": "model"}, "1": {"name": "model.cotton_forecast.stg_secex_exportacoes", "type": "model", "succ": [0]}, "2": {"name": "model.cotton_forecast.stg_imea_safra", "type": "model"}}}
