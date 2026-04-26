@@ -1,0 +1,50 @@
+name: Publish dbt Docs
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+
+      - name: Install dbt
+        run: pip install dbt-core dbt-duckdb
+
+      - name: Install dbt dependencies
+        run: dbt deps
+        working-directory: dbt
+
+      - name: Create profiles.yml
+        run: |
+          mkdir -p /home/runner/.dbt
+          cat <<EOF > /home/runner/.dbt/profiles.yml
+          cotton_forecast:
+            target: dev
+            outputs:
+              dev:
+                type: duckdb
+                path: /home/runner/work/lake.duckdb
+                threads: 4
+          EOF
+
+      - name: Generate dbt docs
+        run: dbt docs generate --no-compile
+        working-directory: dbt
+
+      - name: Deploy to GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: dbt/target
